@@ -1,0 +1,18 @@
+# Internal planning notes (not public)
+SPEC.md
+STATE.md
+scratch/
+
+# Never commit real bank statements. Only synthetic fixtures are allowed.
+*.pdf
+!tools/fixtures/synthetic/**/*.pdf
+tools/fixtures/private/
+
+# Node / build
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+.DS_Store
