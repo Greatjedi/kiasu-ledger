@@ -31,7 +31,7 @@ Please never attach a real bank statement to an issue or pull request. If a layo
 
 ## Support
 
-Kiasu Ledger is free. A tip link will appear here once it's set up.
+Kiasu Ledger is free and always will be. If it saves you time, you can buy me a coffee on [Ko-fi](https://ko-fi.com/greatjedi). Tips are entirely optional and unlock nothing.
 
 ## License
 
