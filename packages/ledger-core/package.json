@@ -1,0 +1,14 @@
+{
+  "name": "@statement-sg/ledger-core",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.6.3",
+    "vitest": "~2.1.8"
+  }
+}
