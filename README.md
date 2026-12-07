@@ -33,6 +33,10 @@ Please never attach a real bank statement to an issue or pull request. If a layo
 
 Kiasu Ledger is free and always will be. If it saves you time, you can buy me a coffee on [Ko-fi](https://ko-fi.com/greatjedi). Tips are entirely optional and unlock nothing.
 
+## Credits
+
+Kiasu Ledger's bank statement readers build on the layout research and parsing logic of [monopoly](https://github.com/benjamin-awd/monopoly) by benjamin-awd, licensed under AGPL-3.0. Thank you.
+
 ## License
 
-[GPL-3.0](LICENSE). You are free to use, study, change and share it. Versions you distribute must stay open source under the same licence.
+[AGPL-3.0](LICENSE). You are free to use, study, change and share Kiasu Ledger. If you distribute a changed version, or run one as an online service, you must share its source code under the same licence.
