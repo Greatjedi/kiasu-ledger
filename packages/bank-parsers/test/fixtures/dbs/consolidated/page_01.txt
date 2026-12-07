@@ -1,0 +1,69 @@
+DBS/POSB
+Synthetic consolidated statement - invented data, no real personal information.
+
+Account Summary as at 31 Dec 2020
+
+ Transaction Details
+     Deposits
+
+  Jasmine Tan Savings                                                          Account No. 111-222333-4
+
+  Date              Description                                       Withdrawal (-)                 Deposit (+)        Balance (SGD)
+
+                    Balance Brought Forward                                                                                  5,000.00
+  02/12/2020        Salary Credit                                                                         3,200.00           8,200.00
+  05/12/2020        Grocery Purchase                                         85.40                                           8,114.60
+                    FAIRMART JURONG EAST
+  12/12/2020        Account Fee                                              10.00
+  31/12/2020        Interest Earned                                                                       15.25              8,119.85
+
+                    Total Balance Carried Foward:                          95.40                          3,215.25           8,119.85
+
+
+ Transaction Details
+     Deposits
+
+  Rahul Menon Current                                                         Account No. 222-333444-5
+
+  Date              Description                                       Withdrawal (-)                 Deposit (+)        Balance (SGD)
+
+                    Balance Brought Forward                                                                                  1,250.00
+  03/12/2020        PayNow Transfer In                                                                    500.00             1,750.00
+  20/12/2020        Utility Payment                                          132.00                                          1,618.00
+
+                    Total Balance Carried Foward:                          132.00                         500.00             1,618.00
+
+
+ Transaction Details
+     Deposits
+
+  Mei Lin eMulti-Currency Autosave Plus Account                              Account No. 333-444555-6
+
+  Date              Description                                       Withdrawal (-)                 Deposit (+)        Balance (SGD)
+
+                                                                                 CURRENCY: SINGAPORE DOLLAR
+
+                    Balance Brought Forward                                                                                  1,000.00
+  03/12/2020        Interest Earned                                                                       12.00              1,012.00
+
+                    Total Balance Carried Foward:                          0.00                           12.00              1,012.00
+
+                                                                                 CURRENCY: UNITED STATES DOLLAR
+
+                    Balance Brought Forward                                                                                  500.00
+  05/12/2020        Interest Received                                                                     25.00              525.00
+
+                    Total Balance Carried Foward:                          0.00                           25.00              525.00
+
+
+ Transaction Details
+     Investment
+  Structured Deposits                                                       Account No. 456-789012-3
+
+  Date              Product                           Description                 Amount (Base Currency)                  Amount (SGD)
+
+  18/12/2020        Plus Series 56 SGD                Maturity                         SGD      1,000.00                       1,000.00
+
+  26/12/2020        Prime Series 76 USD               Withdrawal                       USD      2,000.00                       2,680.00
+
+Account Summary as of 31 Dec 2020                                              Page 1 of 1
