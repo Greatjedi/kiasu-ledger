@@ -1,0 +1,876 @@
+/* Kiasu Ledger — the Kopitiam look: warm paper, rounded cards, one green. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 38px;
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------------- layout */
+
+.page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page-narrow {
+  max-width: 640px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+.foot-note {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.reading-page {
+  padding-top: 48px;
+}
+
+/* ---------------------------------------------------------------- pills */
+
+.pill {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.pill-header {
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  min-height: 54px;
+  padding: 0 24px;
+  background: var(--accent);
+  color: var(--card);
+  font-size: 17px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-ink);
+}
+
+.btn-back {
+  background: var(--accent);
+  color: var(--card);
+}
+
+.btn-back:hover {
+  background: var(--accent-ink);
+}
+
+.btn-kaya {
+  background: var(--kaya);
+  color: var(--ink);
+}
+
+.btn-bar-outline {
+  border: 1px solid rgba(251, 246, 238, 0.5);
+  background: transparent;
+  color: var(--on-bar);
+}
+
+/* Outline pill on the dark bar; the phone panel restyles it (see below). */
+.btn-extra {
+  border: 1px solid rgba(251, 246, 238, 0.5);
+  background: transparent;
+  color: var(--on-bar);
+}
+
+.btn-extra:hover {
+  background: rgba(251, 246, 238, 0.14);
+}
+
+.btn-link {
+  align-self: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  color: var(--accent-ink);
+}
+
+.jump-link {
+  align-self: flex-start;
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- drop zone */
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 24px 16px;
+  border: 2px dashed var(--dash);
+  border-radius: 20px;
+  background: var(--card);
+}
+
+.dropzone.dragover {
+  border-color: var(--accent);
+}
+
+.drop-hint {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- cards */
+
+.card {
+  border-radius: 20px;
+  background: var(--card);
+  padding: 20px 16px;
+}
+
+.file-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--soft);
+}
+
+.file-card-icon {
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+.file-name {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- password */
+
+.pw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pw-label {
+  font-weight: 700;
+}
+
+.pw-input {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--dash);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.pw-input[aria-invalid="true"] {
+  border-color: var(--err-line);
+}
+
+.pw-error {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--err-bg);
+  color: var(--err-ink);
+  font-size: 15px;
+}
+
+/* ---------------------------------------------------------------- problems */
+
+.help-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ask-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ask-link {
+  font-weight: 700;
+}
+
+.ask-note {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- result */
+
+.chip-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip-current {
+  background: var(--bar);
+  color: var(--on-bar);
+}
+
+.stamp-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  padding: 24px 20px;
+  animation: stamp-settle 200ms ease-out;
+}
+
+@keyframes stamp-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-card {
+    animation: none;
+  }
+}
+
+.stamp-check {
+  background: var(--warn-bg);
+  border: 2px solid var(--warn-line);
+}
+
+.stamp-check h1,
+.stamp-check .stamp-detail {
+  color: var(--warn-ink);
+}
+
+.stamp-check .jump-link {
+  color: var(--warn-ink);
+}
+
+.chop {
+  flex-shrink: 0;
+}
+
+.chop-steady {
+  color: var(--accent);
+  transform: rotate(-8deg);
+}
+
+.chop-check {
+  color: var(--warn-chop);
+  transform: rotate(6deg);
+}
+
+.chop-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  fill: currentColor;
+}
+
+.stamp-body {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stamp-detail {
+  color: var(--muted);
+}
+
+.stamp-check .stamp-detail {
+  color: var(--warn-ink);
+}
+
+.summary {
+  display: none;
+  margin: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 24px;
+  border-left: 1px solid var(--hair);
+  font-size: 15px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary dt {
+  color: var(--muted);
+}
+
+.summary dd {
+  margin: 0;
+}
+
+.summary-closing {
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- table */
+
+.table-card {
+  border-radius: 20px;
+  background: var(--card);
+  padding: 8px 24px;
+}
+
+.txn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.txn-table thead tr {
+  text-align: left;
+}
+
+.txn-table th {
+  padding: 12px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Headers sit over their columns: Date hugs, What takes the slack,
+   the money headers align right with their right-aligned cells. */
+.txn-table .th-date {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.txn-table .th-out,
+.txn-table .th-in,
+.txn-table .th-balance {
+  width: 120px;
+  text-align: right;
+}
+
+.txn-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.txn-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cell-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.cell-what {
+  overflow-wrap: anywhere;
+}
+
+.cell-out,
+.cell-in,
+.cell-balance {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cell-in {
+  color: var(--accent);
+}
+
+.cell-amount-phone {
+  display: none;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.amount-in {
+  color: var(--accent);
+}
+
+.bal-prefix {
+  display: none;
+}
+
+tr[data-mismatch="true"] {
+  background: var(--warn-bg);
+}
+
+tr[data-mismatch="true"] .cell-date {
+  color: var(--warn-ink);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- export bar */
+
+.export-region {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 14px 24px;
+  border-radius: 999px;
+  background: var(--bar);
+  color: var(--on-bar);
+}
+
+.export-extra,
+.export-bar {
+  display: contents;
+}
+
+.export-label {
+  order: 1;
+  margin-right: auto;
+  font-weight: 700;
+}
+
+.export-region .btn-kaya {
+  order: 2;
+}
+
+.export-extra .btn-extra:nth-of-type(1) {
+  order: 3;
+}
+
+.export-extra .btn-extra:nth-of-type(2) {
+  order: 4;
+}
+
+.ofx-type {
+  order: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ofx-type-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ofx-select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(251, 246, 238, 0.5);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.export-more {
+  order: 3;
+  display: none;
+}
+
+.export-region :focus-visible {
+  outline-color: var(--kaya);
+}
+
+/* ---------------------------------------------------------------- phone */
+
+@media (max-width: 599px) {
+  .page {
+    padding-bottom: 120px;
+  }
+
+  .stamp-card h1 {
+    font-size: 24px;
+    line-height: 1.15;
+  }
+
+  /* stacked transaction rows */
+  .table-card {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .txn-table thead {
+    display: none;
+  }
+
+  .txn-table,
+  .txn-table tbody {
+    display: block;
+  }
+
+  .txn-table tr[data-txn-row] {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .txn-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .txn-table td {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .txn-table td.cell-date {
+    display: contents;
+  }
+
+  .cell-amount-phone {
+    display: inline;
+    justify-self: end;
+    font-size: 14px;
+  }
+
+  .cell-date-text {
+    font-size: 14px;
+  }
+
+  .txn-table td.cell-what {
+    font-weight: 700;
+  }
+
+  .txn-table td.cell-out,
+  .txn-table td.cell-in {
+    display: none;
+  }
+
+  .txn-table td.cell-balance {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .bal-prefix {
+    display: inline;
+  }
+
+  tr[data-mismatch="true"] .cell-balance {
+    color: var(--warn-ink);
+  }
+
+  /* result header: one row, "Check another one" as a text button */
+  .pill-header {
+    display: none;
+  }
+
+  .btn-back {
+    padding: 0 8px;
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .btn-back:hover {
+    background: transparent;
+    color: var(--accent-ink);
+  }
+
+  /* floating export bar */
+  .export-region {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .export-extra {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 20px;
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  .export-open .export-extra {
+    display: flex;
+  }
+
+  /* Inside the white More panel the extras are full-width green pills again. */
+  .btn-extra {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--card);
+  }
+
+  .btn-extra:hover {
+    background: var(--accent-ink);
+  }
+
+  .export-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 999px;
+    background: var(--bar);
+    color: var(--on-bar);
+  }
+
+  .export-label {
+    margin-right: auto;
+    font-size: 15px;
+  }
+
+  .ofx-type {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .ofx-select {
+    width: 100%;
+    border-color: var(--dash);
+  }
+
+  .export-more {
+    display: inline-flex;
+  }
+}
+
+/* ---------------------------------------------------------------- desktop */
+
+@media (min-width: 600px) {
+  .site-header {
+    padding: 18px 32px;
+  }
+
+  .wordmark {
+    font-size: 22px;
+  }
+
+  .page {
+    padding: 8px 32px 32px;
+    gap: 20px;
+  }
+
+  .stamp-card {
+    padding: 28px 32px;
+  }
+
+  .stamp-card h1 {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  .summary {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card {
+    padding: 24px 28px;
+  }
+
+  .pw-card {
+    padding: 24px;
+  }
+
+  .dropzone {
+    padding: 32px 24px;
+    align-items: center;
+  }
+
+  .dropzone .btn {
+    min-width: 260px;
+  }
+}

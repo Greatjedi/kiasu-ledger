@@ -1,0 +1,15 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["**"],
+        "createdAt": "2026-12-08T02:00:00.000Z",
+        "reason": "Kopitiam direction B chosen by Samuel on 2026-12-08: the warm paper #FBF6EE is the deliberate kopitiam palette, not a reflex default"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+/* Kiasu Ledger design tokens — the Kopitiam palette chosen by Samuel. */
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --paper: #FBF6EE;
+  --card: #FFFFFF;
+  --soft: #EFE6D6;
+  --ink: #2A211B;
+  --muted: #5E5248;
+  --hair: rgba(42, 33, 27, 0.10);
+  --accent: #1F6F5C;
+  --accent-ink: #14503F;
+  --kaya: #F2C14E;
+  --bar: #2A211B;
+  --on-bar: #FBF6EE;
+  --warn-line: #9A5B00;
+  --warn-bg: #FDF1DC;
+  --warn-ink: #5C3600;
+  --warn-chop: #8A5200;
+  --err-line: #A3361F;
+  --err-bg: #FBE7E1;
+  --err-ink: #8A2A17;
+  --dash: #D9CBB3;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "Atkinson Hyperlegible", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
