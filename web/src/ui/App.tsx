@@ -7,12 +7,13 @@ import { useRef, useState } from "preact/hooks";
 import type { ParsedStatement } from "../../../packages/bank-parsers/src/index";
 import { processPdf } from "../logic/process";
 import { pdfjs } from "../pdf";
-import { demoClosing, demoMismatch, demoPasswordFileName, demoResult } from "../demo";
+import { demoBig, demoClosing, demoEmpty, demoMismatch, demoPasswordFileName, demoResult, demoWarnings } from "../demo";
 import { StartScreen } from "./StartScreen";
 import { ReadingScreen } from "./ReadingScreen";
 import { PasswordScreen } from "./PasswordScreen";
 import { ProblemScreen } from "./ProblemScreen";
 import { ResultScreen } from "./ResultScreen";
+import { AboutScreen } from "./AboutScreen";
 
 type Screen =
   | { name: "start" }
@@ -21,13 +22,22 @@ type Screen =
   | { name: "password"; reason: "needed" | "incorrect" }
   | { name: "problem"; kind: "scan" | "notPdf" | "unsupported" };
 
+/** The lowercase ?demo= value, or null. The URL does not change during a session. */
+function demoQuery(): string | null {
+  return new URLSearchParams(window.location.search).get("demo")?.toLowerCase() ?? null;
+}
+
 /** The screen a ?demo= query asks for, or null when there is no demo. */
-function demoScreen(): Screen | null {
-  const q = new URLSearchParams(window.location.search).get("demo")?.toLowerCase();
+function demoScreen(query: string | null): Screen | null {
+  const q = query;
   switch (q) {
     case "result": return { name: "result", parsed: [demoResult()], index: 0 };
     case "mismatch": return { name: "result", parsed: [demoMismatch()], index: 0 };
     case "closing": return { name: "result", parsed: [demoClosing()], index: 0 };
+    case "empty": return { name: "result", parsed: [demoEmpty()], index: 0 };
+    case "warnings": return { name: "result", parsed: [demoWarnings()], index: 0 };
+    case "big": return { name: "result", parsed: demoBig(), index: 0 };
+    case "about": return { name: "start" };
     case "password": return { name: "password", reason: "incorrect" };
     case "scan": return { name: "problem", kind: "scan" };
     case "notpdf": return { name: "problem", kind: "notPdf" };
@@ -38,10 +48,11 @@ function demoScreen(): Screen | null {
 }
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>(() => demoScreen() ?? { name: "start" });
+  const [screen, setScreen] = useState<Screen>(() => demoScreen(demoQuery()) ?? { name: "start" });
   const [fileName, setFileName] = useState("");
+  const [showAbout, setShowAbout] = useState(() => demoQuery() === "about");
   const bytes = useRef<Uint8Array | null>(null);
-  const demo = demoScreen() !== null;
+  const demo = demoQuery() !== null;
 
   function backToStart() {
     setScreen({ name: "start" });
@@ -82,9 +93,15 @@ export function App() {
 
   const chooseAnother = () => backToStart();
 
+  // About is an overlay: the screen behind it keeps its state, so returning
+  // from it does not re-read a PDF or lose a loaded result.
+  if (showAbout) {
+    return <AboutScreen onBack={() => setShowAbout(false)} />;
+  }
+
   switch (screen.name) {
     case "start":
-      return <StartScreen onFile={onFile} />;
+      return <StartScreen onFile={onFile} onAbout={() => setShowAbout(true)} />;
     case "reading":
       return <ReadingScreen page={screen.page} total={screen.total} />;
     case "password":
@@ -105,6 +122,7 @@ export function App() {
           index={screen.index}
           onSelect={(index) => setScreen({ ...screen, index })}
           onBack={backToStart}
+          onAbout={() => setShowAbout(true)}
         />
       );
   }

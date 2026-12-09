@@ -35,7 +35,15 @@ export function TxnTable({ rows, showBalance }: { rows: RowView[]; showBalance: 
                 <td class="cell-what">{r.description}</td>
                 <td class="cell-out">{r.outText}</td>
                 <td class="cell-in">{r.inText}</td>
-                {showBalance && <td class="cell-balance" data-col="balance">{r.balanceText}</td>}
+                {showBalance && (
+                  <td
+                    class={r.mismatch ? "cell-balance cell-bad" : "cell-balance"}
+                    data-col="balance"
+                    data-bad={r.mismatch ? "true" : undefined}
+                  >
+                    {r.balanceText}
+                  </td>
+                )}
               </tr>
             );
           })}

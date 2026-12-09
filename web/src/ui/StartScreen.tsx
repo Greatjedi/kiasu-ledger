@@ -2,7 +2,7 @@ import { useRef, useState } from "preact/hooks";
 import type { JSX } from "preact";
 
 /** The landing screen: headline, drop zone, trust chips and the footnote. */
-export function StartScreen({ onFile }: { onFile: (file: File) => void }) {
+export function StartScreen({ onFile, onAbout }: { onFile: (file: File) => void; onAbout: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
 
@@ -17,6 +17,7 @@ export function StartScreen({ onFile }: { onFile: (file: File) => void }) {
     <>
       <header class="site-header">
         <span class="wordmark">Kiasu Ledger</span>
+        <button type="button" class="btn-link about-link" onClick={onAbout}>About</button>
       </header>
       <main class="page page-narrow">
         <div class="intro">

@@ -53,11 +53,13 @@ export function ResultScreen({
   index,
   onSelect,
   onBack,
+  onAbout,
 }: {
   parsed: ParsedStatement[];
   index: number;
   onSelect: (index: number) => void;
   onBack: () => void;
+  onAbout: () => void;
 }) {
   const [ofxOverride, setOfxOverride] = useState<OfxAccountType | null>(null);
   const p = parsed[index] ?? parsed[0]!;
@@ -79,7 +81,10 @@ export function ResultScreen({
           <span class="wordmark">Kiasu Ledger</span>
           <span class="pill pill-header">Stays on your device</span>
         </div>
-        <button type="button" class="btn btn-back" onClick={onBack}>Check another one</button>
+        <div class="header-actions">
+          <button type="button" class="btn-link about-link" onClick={onAbout}>About</button>
+          <button type="button" class="btn btn-back" onClick={onBack}>Check another one</button>
+        </div>
       </header>
       <main class="page">
         <AccountChips parsed={parsed} index={index} onSelect={select} />
@@ -109,7 +114,24 @@ export function ResultScreen({
             </div>
           </dl>
         </section>
-        <TxnTable rows={rows} showBalance={showBalance} />
+        {p.warnings.length > 0 && (
+          <section class="card warnings-card">
+            <h2>Heads up</h2>
+            <ul class="warnings-list">
+              {p.warnings.map((w, i) => (
+                <li data-warning="true" key={i}>{w}</li>
+              ))}
+            </ul>
+            <p class="warnings-note">Double-check these lines against your PDF.</p>
+          </section>
+        )}
+        {rows.length === 0 ? (
+          <div class="card empty-card">
+            <p class="empty-note">No entries this period.</p>
+          </div>
+        ) : (
+          <TxnTable rows={rows} showBalance={showBalance} />
+        )}
         <ExportBar p={p} tone={stamp.tone} ofxType={ofxType} onOfxType={setOfxOverride} />
       </main>
     </>
