@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/dist-play
+scratch
+.git
+**/*.pdf
+SPEC.md
+STATE.md
+.env*

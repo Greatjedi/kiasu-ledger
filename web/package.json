@@ -24,6 +24,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
+    "serve": "node serve.mjs",
+    "selfhost": "vite build && node serve.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   }

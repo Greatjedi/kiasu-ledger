@@ -2,9 +2,34 @@
 
 **Every cent, checked. Nothing leaves your device.**
 
-Kiasu Ledger turns Singapore bank statement PDFs (DBS/POSB, OCBC, UOB and more to come) into a clean ledger you can export to CSV or [Actual Budget](https://actualbudget.org/).
+Kiasu Ledger turns Singapore bank statement PDFs into a clean, balance-checked ledger you can export to CSV, [Actual Budget](https://actualbudget.org/) or OFX (for apps like GnuCash, Firefly III and Lumina Finance).
 
-> Status: early development. Nothing to install yet.
+> Status: early release. Reads DBS and POSB statements today; OCBC and UOB are next.
+
+## Use it
+
+**In your browser:** open **https://greatjedi.github.io/kiasu-ledger/** and choose your statement PDF. The page is plain static files. Your PDF is read by your own browser and never uploaded anywhere.
+
+Want to see it without a statement? Try the sample: [balanced](https://greatjedi.github.io/kiasu-ledger/?demo=result) or [one that doesn't add up](https://greatjedi.github.io/kiasu-ledger/?demo=mismatch).
+
+**On your own computer (Node 20+):**
+
+```sh
+git clone https://github.com/Greatjedi/kiasu-ledger.git
+cd kiasu-ledger/web
+npm ci
+npm run selfhost      # builds, then serves http://127.0.0.1:8080
+```
+
+**With Docker:**
+
+```sh
+git clone https://github.com/Greatjedi/kiasu-ledger.git
+cd kiasu-ledger
+docker compose up -d  # serves http://127.0.0.1:8080
+```
+
+Both self-hosted options listen on your own machine only (127.0.0.1). The Docker container runs as a non-root user with a read-only filesystem. Neither needs an internet connection once built.
 
 ## How it works
 
@@ -19,9 +44,9 @@ AI is optional:
 
 ## Roadmap
 
-1. Core ledger logic: amounts, balance check, CSV export
-2. Readers for DBS/POSB, OCBC and UOB statements, tested on synthetic sample statements
-3. Installable web app
+1. ~~Core ledger logic: amounts, balance check, CSV, Actual Budget and OFX export~~ done
+2. ~~DBS/POSB reader~~ done; OCBC and UOB readers next
+3. ~~Web app, GitHub Pages and self-hosting~~ done
 4. Optional on-device AI fallback and bring-your-own AI key
 5. Android app
 
